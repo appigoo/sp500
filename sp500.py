@@ -8,7 +8,7 @@ import numpy as np
 from datetime import date
 import torch
 import torch.nn as nn
-from sklearn.preprocessing import MinMaxScaler  # 注意：环境无sklearn，使用numpy手动缩放
+# 移除sklearn导入，使用numpy手动缩放如果需要（当前预测无需缩放）
 
 # 设置页面配置
 st.set_page_config(page_title="美股实时监控仪表板", layout="wide")
@@ -16,7 +16,7 @@ st.set_page_config(page_title="美股实时监控仪表板", layout="wide")
 # 标题
 st.title("🛡️ 美股实时监控仪表板")
 st.markdown("---")
-st.markdown("监控影响美股的关键因素：宏观经济指标（利率、通胀、就业、GDP、PPI、消费者信心、ISM指数、美元指数、美联储利率预测等）、政策（简化指标）、VIX、黄金、比特币、企业市值Top10等。新增：即时美股走势预测（基于简单线性回归），特别针对TSLA。数据实时更新，每60秒刷新。")
+st.markdown("监控影响美股的关键因素：宏观经济指标（利率、通胀、就业、GDP、PPI、消费者信心、ISM指数、美元指数、美联储利率预测等）、政策（简化指标）、VIX、黄金、比特币、企业市值Top10等。新增：即时美股走势预测（基于线性回归），特别针对TSLA。数据实时更新，每60秒刷新。")
 
 # 侧边栏：刷新间隔
 refresh_interval = st.sidebar.slider("刷新间隔（秒）", 10, 300, 60)
